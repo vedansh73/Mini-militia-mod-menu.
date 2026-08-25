@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Militia Mod Menu Access</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="password"]:focus {
+            border-color: #2a5298;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2a5298;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .error-msg {
+            margin-top: 15px;
+            color: #e74c3c;
+            font-size: 14px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .error-msg a {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .error-msg a:hover {
+            text-decoration: underline;
+        }
+
+        /* Download Section (Hidden by default) */
+        #download-section {
+            display: none;
+        }
+
+        .download-btn {
+            background: #27ae60;
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+            transition: background 0.3s;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .download-btn:hover {
+            background: #219150;
+        }
+
+        .success-text {
+            color: #27ae60;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- STEP 1: Login Page -->
+        <div id="login-section">
+            <h2>🔑 Enter Password</h2>
+            <div class="input-group">
+                <label for="password">Password daaliye:</label>
+                <input type="password" id="password" placeholder="Yahan password likhein...">
+            </div>
+            <button onclick="checkPassword()">Submit</button>
+            
+            <!-- Error aur Telegram Link -->
+            <div id="error-message" class="error-msg">
+                Password galat hai! ❌ <br>
+                Agar password nahi pata to hamara Telegram channel join karein: <br>
+                <a href="https://t.me/+XiZq3s3NhjAxYzE1" target="_blank">👉 Join Telegram Channel</a>
+            </div>
+        </div>
+
+        <!-- STEP 2: MediaFire Link Page (Sahi password dalne par dikhega) -->
+        <div id="download-section">
+            <p class="success-text">🎉 Password Sahi Hai!</p>
+            <h2>📥 Download Mini Militia Mod Menu</h2>
+            <p style="margin-bottom: 20px; color: #666;">Niche diye gaye button par click karke file download karein.</p>
+            <a href="https://www.mediafire.com/file/gmk5qdxnlmqb76m/Mini_Militia_Mod_Menu_v5.5.3__CraniumYt.apk/file" target="_blank" class="download-btn">
+                🚀 Download APK (MediaFire)
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            var inputPassword = document.getElementById("password").value;
+            var errorMessage = document.getElementById("error-message");
+            var loginSection = document.getElementById("login-section");
+            var downloadSection = document.getElementById("download-section");
+
+            // Sahi password check
+            if (inputPassword === "1316") {
+                // Login hide karein aur download link show karein
+                loginSection.style.display = "none";
+                downloadSection.style.display = "block";
+                errorMessage.style.display = "none";
+            } else {
+                // Galat password par telegram link dikhayein
+                errorMessage.style.display = "block";
+            }
+        }
+
+        // Enter key dabane par bhi submit ho jaye uske liye code
+        document.getElementById("password").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+    </script>
+
+</body>
+</html>
+
